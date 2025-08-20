@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome to Remote Lynk</title>
+
+  <!-- Basic styling & 100% scale-friendly layout -->
+  <style>
+    :root{
+      --brand:#0052cc;
+      --brand-dark:#003d99;
+      --muted:#6b7280;
+      --bg:#f4f7fa;
+      --card:#ffffff;
+      --accent:#e6f0ff;
+      --maxWidth:1200px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      box-sizing:border-box;
+      -webkit-text-size-adjust:100%;
+    }
+    *,*:before,*:after{box-sizing:inherit;}
+
+    /* Page wrapper keeps full-width but centers content */
+    .page {
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .wrap {
+      width:100%;
+      max-width:var(--maxWidth);
+      background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.99));
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: white;
+      padding:36px 28px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .hero .logo {
+      width:84px;
+      height:84px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:22px;
+      color:white;
+      flex:0 0 84px;
+    }
+    .hero .head {
+      flex:1 1 320px;
+    }
+    .hero h1 {
+      margin:0 0 8px 0;
+      font-size:1.9rem;
+      line-height:1.05;
+      letter-spacing:-0.5px;
+    }
+    .hero p {
+      margin:0;
+      color:rgba(255,255,255,0.93);
+      font-size:1rem;
+      opacity:0.95;
+    }
+
+    /* Content area */
+    .content {
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      padding:30px;
+    }
+
+    /* Main column */
+    .main {
+      background:var(--card);
+      padding:22px;
+      border-radius:10px;
+      box-shadow: 0 4px 12px rgba(16,24,40,0.03);
+    }
+    .main h2 { margin:0 0 12px 0; color:var(--brand); font-size:1.25rem; }
+    .main p { margin:0 0 14px 0; color:#333; font-size:1rem; line-height:1.5; }
+
+    .channels {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:12px;
+      margin:12px 0 18px 0;
+    }
+    .channel {
+      background:var(--accent);
+      border-left:4px solid var(--brand);
+      padding:10px 12px;
+      border-radius:8px;
+      font-size:0.98rem;
+    }
+    .channel strong{ color:var(--brand-dark); }
+
+    .cta {
+      margin-top:14px;
+    }
+    .btn {
+      display:inline-block;
+      background:var(--brand);
+      color:white;
+      padding:14px 20px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:1rem;
+      box-shadow:0 6px 18px rgba(5,82,204,0.18);
+      transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:hover{ transform:translateY(-3px); box-shadow:0 10px 30px rgba(5,82,204,0.2); }
+    .small-link { color:var(--brand); text-decoration:none; font-weight:600; margin-left:12px; }
+
+    /* Sidebar */
+    .side {
+      padding:18px;
+      border-radius:10px;
+      background:linear-gradient(180deg, #fff, #fbfdff);
+      box-shadow: 0 4px 12px rgba(16,24,40,0.03);
+      height:100%;
+    }
+    .card {
+      background: #fff;
+      border-radius:10px;
+      padding:14px;
+      margin-bottom:14px;
+      border:1px solid rgba(6, 10, 22, 0.04);
+    }
+    .card h3 { margin:0 0 8px 0; font-size:1rem; color:var(--brand-dark); }
+    .card p { margin:0; color:var(--muted); font-size:0.95rem; line-height:1.45; }
+
+    .links a {
+      display:block;
+      color:var(--brand);
+      font-weight:600;
+      text-decoration:none;
+      padding:8px 0;
+    }
+
+    /* Footer area inside the wrap */
+    .foot {
+      padding:18px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-top:1px solid rgba(16,24,40,0.03);
+      background:linear-gradient(180deg, rgba(0,0,0,0.00), rgba(0,0,0,0.01));
+    }
+    .foot .info { color:var(--muted); font-size:0.95rem; }
+    .brand-links a { color:var(--brand); text-decoration:none; font-weight:600; margin-left:12px; }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px){
+      .content { grid-template-columns: 1fr; }
+      .side { order:2; }
+      .main { order:1; }
+    }
+    @media (max-width:520px){
+      .hero { padding:22px; gap:12px; }
+      .hero .logo { width:64px; height:64px; font-size:18px; }
+      .hero h1 { font-size:1.45rem; }
+      .wrap { border-radius:8px; }
+      .btn { width:100%; text-align:center; }
+    }
+
+    /* Make page read-only but keep links clickable and selectable */
+    body, .page, .wrap, .hero, .content, .main, .side, .foot {
+      user-select: none;
+      pointer-events: none;
+    }
+    a {
+      user-select: text !important;
+      pointer-events: auto !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="wrap" role="document" aria-label="Remote Lynk welcome">
+      <!-- HERO -->
+      <div class="hero" role="banner">
+        <div class="logo" aria-hidden="true">RL</div>
+        <div class="head">
+          <h1>🚀 Welcome to Remote Lynk — Powering Your IT Success!</h1>
+          <p>Your partner for reliable IT services, remote solutions, and powerful community-driven support.</p>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <!-- MAIN -->
+        <main class="main" role="main">
+          <h2>🔥 Jumpstart Your Remote Lynk Experience</h2>
+
+          <p><strong>Hello Customer,</strong></p>
+          <p>Welcome to Remote Lynk! We don’t just provide technology — we help your business <strong>innovate, grow, and dominate</strong>. Join our community, get support, and explore our recommended services below.</p>
+
+          <div class="channels" aria-label="discord-channels">
+            <div class="channel"><strong>#📜-welcome</strong> — Greet new members & explain the server.</div>
+            <div class="channel"><strong>#📢-announcements</strong> — Official news & updates.</div>
+            <div class="channel"><strong>#📚-about-us</strong> — Company info & background.</div>
+            <div class="channel"><strong>#💡-highly-recommended-services</strong> — Key services & solutions promoted.</div>
+            <div class="channel"><strong>#📋-rules</strong> — Community guidelines.</div>
+            <div class="channel"><strong>#📞-contact-us</strong> — Contact details & inquiries.</div>
+          </div>
+
+          <div class="cta" role="region" aria-label="call-to-action">
+            <a href="https://discord.gg/jp48FScp" class="btn" target="_blank" rel="noopener">Join Our Discord Community Now</a>
+            <a href="https://www.remotelynk.net" class="small-link" target="_blank" rel="noopener">Visit Remote Lynk website</a>
+          </div>
+
+          <h2 style="margin-top:20px;">📲 Stay Connected</h2>
+          <p>Download Discord to stay connected on the go:</p>
+          <p style="margin-bottom:0.25rem;">📲 <a href="https://play.google.com/store/apps/details?id=com.discord&hl=en" target="_blank" rel="noopener">Android (Google Play)</a></p>
+          <p>🍏 <a href="https://apps.apple.com/us/app/discord-talk-play-hang-out/id985746746" target="_blank" rel="noopener">iOS (App Store)</a></p>
+
+          <h2 style="margin-top:18px;">⚡ Support Hours</h2>
+          <p><strong>Monday to Friday, 9 AM – 6 PM Muscat Time (GST, UTC+4)</strong></p>
+          <p style="color:var(--muted); margin-top:6px;">Please allow up to 24–48 hours for a full resolution during working days.</p>
+
+          <h2 style="margin-top:18px;">Why Remote Lynk?</h2>
+          <ul style="margin-left:1rem; color:#222; line-height:1.6;">
+  	    <li>✅ Cutting-edge IT Products – Tailored to meet modern business needs with the latest innovations in software, hardware, and cloud technology.</li>
+	    <li>✅ Reliable & Responsive Support – Quick resolution of issues with dedicated technical support during working hours, ensuring minimal downtime.</li>
+	    <li>✅ Exclusive Sales & Offers – Cost-effective solutions with regular promotions to maximize your return on investment (ROI).</li>
+	    <li>✅ Thriving Business Community – Access to a network of professionals and clients to share knowledge, strategies, and opportunities.</li>
+	    <li>✅ Scalable Solutions – Flexible plans and services that grow with your business, from startups to enterprises.</li>
+	    <li>✅ Security-First Approach – Robust cybersecurity measures to safeguard your data, network, and digital assets.</li>
+	    <li>✅ Proven Track Record – Years of successful IT project delivery and satisfied clients across multiple industries.</li>
+	    <li>✅ Integration & Compatibility – Solutions designed to integrate seamlessly with your existing systems.</li>
+	    <li>✅ Future-Ready Technology – Stay ahead of the competition with tools optimized for emerging technologies like AI, IoT, and automation.</li>
+	    <li>✅ Customer-Centric Approach – We listen, understand, and deliver exactly what your business needs for sustainable success.</li>
+          </ul>
+
+          <p style="margin-top:18px;">Let’s make your IT journey unstoppable!</p>
+
+          <p style="margin-top:18px;"><strong>Cheers,<br>Remote Lynk Team</strong></p>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="side" role="complementary" aria-label="sidebar">
+          <div class="card">
+            <h3>Quick Links</h3>
+            <div class="links" style="margin-top:8px;">
+              <a href="https://discord.gg/jp48FScp" target="_blank" rel="noopener">Join Discord</a>
+              <a href="https://discord.gg/PBXKJnjj" target="_blank" rel="noopener">Discord Landing</a>
+              <a href="https://discord.gg/H9ZRaYRp" target="_blank" rel="noopener">Support Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Contact</h3>
+            <p style="margin-top:8px;">
+              📧 <a href="mailto:support@remotelynk.net">support@remotelynk.net</a><br>
+              📞 <a href="tel:+96893807103" style="color: var(--brand); text-decoration: none; font-weight: 600;">+968-93807103</a>
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Support</h3>
+	    <p style="margin-top:8px;color:var(--muted);">
+  Need help? Post in <strong><a href="https://discord.gg/pg723CkW" target="_blank" rel="noopener" style="color: var(--brand); text-decoration: none;">#📞-contact-us</a></strong> or visit our support portal. Our team responds during working hours (Muscat time).
+</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- FOOT -->
+      <div class="foot" role="contentinfo">
+        <div class="info">© <strong>Remote Lynk</strong> — Trusted IT & Remote Services</div>
+        <div class="brand-links">
+          <a href="https://www.remotelynk.net" target="_blank" rel="noopener">www.remotelynk.net</a>
+          <a href="mailto:support@remotelynk.net" style="margin-left:12px;">support@remotelynk.net</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
